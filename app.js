@@ -104,11 +104,6 @@ function renderCategories() {
     .join("");
 }
 
-function parsePrice(priceStr) {
-  const num = parseFloat(String(priceStr || "").replace(/[^0-9.]/g, ""));
-  return Number.isFinite(num) ? num : Number.POSITIVE_INFINITY;
-}
-
 function parseItemDate(item) {
   if (!item?.date) return null;
   const ts = Date.parse(item.date);
@@ -152,17 +147,6 @@ function getFilteredProducts() {
       const db = parseItemDate(b.item);
       if (da !== null && db !== null && da !== db) return da - db;
       return a.idx - b.idx;
-    });
-  } else if (state.sortBy === "price-asc") {
-    indexed.sort((a, b) => parsePrice(a.item.price) - parsePrice(b.item.price));
-  } else if (state.sortBy === "price-desc") {
-    indexed.sort((a, b) => {
-      const pa = parsePrice(a.item.price);
-      const pb = parsePrice(b.item.price);
-      if (pa === Number.POSITIVE_INFINITY && pb === Number.POSITIVE_INFINITY) return 0;
-      if (pa === Number.POSITIVE_INFINITY) return 1;
-      if (pb === Number.POSITIVE_INFINITY) return -1;
-      return pb - pa;
     });
   } else if (state.sortBy === "name-asc") {
     indexed.sort((a, b) =>
