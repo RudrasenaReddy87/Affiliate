@@ -43,9 +43,6 @@ def main() -> None:
                 "image": rel_path,
                 "affiliateLink": "https://example.com/replace-with-affiliate-link",
                 "category": "General",
-                "price": "Check Price",
-                "originalPrice": "",
-                "discount": "",
                 "badge": "",
                 "description": "Add a short description for this product.",
             }

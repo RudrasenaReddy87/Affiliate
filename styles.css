@@ -367,21 +367,10 @@ main {
   font-weight: 600;
 }
 
-.card-pricing {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.4rem;
-}
-
-.card-price {
-  font-weight: 600;
+.card-number {
+  font-weight: 700;
   color: var(--text);
-}
-
-.card-original-price {
-  font-size: 0.76rem;
-  color: var(--muted);
-  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
 }
 
 .card-title {

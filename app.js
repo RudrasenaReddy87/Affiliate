@@ -110,17 +110,22 @@ function parseItemDate(item) {
   return Number.isFinite(ts) ? ts : null;
 }
 
+function formatProductNumber(item, idx) {
+  if (item?.productNumber) return String(item.productNumber);
+  return `#${String(idx + 1).padStart(2, "0")}`;
+}
+
 function getFilteredProducts() {
   const query = state.searchQuery.trim().toLowerCase();
   const indexed = state.products
-    .map((item, idx) => ({ item, idx }))
-    .filter(({ item }) => {
+    .map((item, idx) => ({ item, idx, productNumber: formatProductNumber(item, idx) }))
+    .filter(({ item, productNumber }) => {
       const cat = (item.category || "General").trim();
       const matchesCategory = state.activeCategory === "All" || cat === state.activeCategory;
       if (!matchesCategory) return false;
 
       if (!query) return true;
-      const haystack = [item.title, item.description, item.category, item.badge]
+      const haystack = [productNumber, item.title, item.description, item.category, item.badge]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
@@ -156,7 +161,7 @@ function getFilteredProducts() {
     );
   }
 
-  return indexed.map(({ item }) => item);
+  return indexed;
 }
 
 function renderProducts() {
@@ -175,7 +180,7 @@ function renderProducts() {
 
   els.statusBox.classList.add("hidden");
   els.productGrid.innerHTML = filtered
-    .map((item) => {
+    .map(({ item, productNumber }) => {
       const title = item.title || titleFromPath(item.image);
       const category = item.category || "General";
       const imageSrc = isSafeImageSrc(item.image)
@@ -198,14 +203,7 @@ function renderProducts() {
           <div class="card-body">
             <div class="card-meta">
               <span class="card-category">${escapeHtml(category)}</span>
-              ${
-                item.price || item.originalPrice
-                  ? `<span class="card-pricing">
-                      ${item.originalPrice ? `<span class="card-original-price">${escapeHtml(item.originalPrice)}</span>` : ""}
-                      ${item.price ? `<span class="card-price">${escapeHtml(item.price)}</span>` : ""}
-                    </span>`
-                  : ""
-              }
+              <span class="card-number">${escapeHtml(productNumber)}</span>
             </div>
             <h2 class="card-title">${escapeHtml(title)}</h2>
             ${item.description ? `<p class="card-desc">${escapeHtml(item.description)}</p>` : ""}
