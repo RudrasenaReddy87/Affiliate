@@ -1,0 +1,18 @@
+{
+  "storeName": "way2shop",
+  "tagline": "Handpicked products & trusted recommendations",
+  "disclosure": "Affiliate Disclosure: Some links on this website are affiliate links. We may earn a small commission at no additional cost to you.",
+  "disclaimer": "Some links on this website are affiliate links. This means we may earn a small commission if you purchase a product through these links, at no additional cost to you.\n\nWe only share product recommendations and offers that we believe may be useful to our visitors. However, product prices, availability, and offers may change at any time.",
+  "selectionPolicy": "We aim to share useful, practical and relevant products across different categories, including home essentials, technology, lifestyle and everyday gadgets. Before featuring a product, we carefully research its specifications, features, available customer feedback and overall usefulness. Our goal is to help people make informed shopping decisions. We do not guarantee that every product will suit everyone's needs, and we encourage visitors to check product details before purchasing.\n\nSome recommendations may contain affiliate links through which we earn a commission at no additional cost to the buyer. Our commitment is to prioritize usefulness, transparency and audience trust.",
+  "products": [
+    {
+      "title": "Ganesh Brass Idol / Decor",
+      "image": "Product images/Ganesh.jpg",
+      "affiliateLink": "https://link.amazon/B0bX02noe",
+      "category": "Home & Decor",
+      "price": "Check Price",
+      "badge": "Featured",
+      "description": "Handcrafted Ganesh piece for home decor, gifting, and positive vibes."
+    }
+  ]
+}

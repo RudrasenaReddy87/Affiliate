@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>way2shop — Affiliate Showcase</title>
+  <meta
+    name="description"
+    content="Handpicked products and trusted recommendations curated by way2shop."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="way2shop — Handpicked Products &amp; Deals" />
+  <meta
+    property="og:description"
+    content="Explore curated product recommendations and offers on way2shop."
+  />
+  <meta property="og:image" content="Product images/Ganesh.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f62fe'/%3E%3Cpath d='M18 24h28l-3 22H21L18 24zm7-4a7 7 0 0 1 14 0' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="disclosure-bar" id="disclosure-bar">
+    <p id="disclosure-text">
+      Disclosure: Some links on this page are affiliate links. If you click and make a purchase, I may earn a small commission at no extra cost to you.
+    </p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="assets/logo.jpg" alt="way2shop logo" />
+        <div>
+          <h1 id="store-name">way2shop</h1>
+          <p class="tagline" id="store-tagline">Handpicked products &amp; trusted recommendations</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <label for="search-input" class="sr-only">Search products</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search products..."
+          autocomplete="off"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Product filters">
+      <div class="category-pills" id="category-pills"></div>
+      <div class="controls-right">
+        <label for="sort-select" class="sr-only">Sort products</label>
+        <select id="sort-select" class="sort-select">
+          <option value="featured">Sort: Featured</option>
+          <option value="latest">Sort: Latest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+        <div class="result-count" id="result-count"></div>
+      </div>
+    </section>
+
+    <section class="product-grid" id="product-grid" aria-live="polite"></section>
+
+    <div class="status-box hidden" id="status-box"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="legal-grid">
+        <div class="disclaimer-box" id="disclaimer-box">
+          <h2>Affiliate Disclosure</h2>
+          <div id="disclaimer-text">
+            <p>
+              Some links on this website are affiliate links. This means we may earn a small commission if you purchase a product through these links, at no additional cost to you.
+            </p>
+            <p>
+              We only share product recommendations and offers that we believe may be useful to our visitors. However, product prices, availability, and offers may change at any time.
+            </p>
+          </div>
+        </div>
+        <div class="disclaimer-box" id="policy-box">
+          <h2>Our Product Selection Policy</h2>
+          <div id="policy-text">
+            <p>
+              We aim to share useful, practical and relevant products across different categories, including home essentials, technology, lifestyle and everyday gadgets. Before featuring a product, we carefully research its specifications, features, available customer feedback and overall usefulness. Our goal is to help people make informed shopping decisions. We do not guarantee that every product will suit everyone's needs, and we encourage visitors to check product details before purchasing.
+            </p>
+            <p>
+              Some recommendations may contain affiliate links through which we earn a commission at no additional cost to the buyer. Our commitment is to prioritize usefulness, transparency and audience trust.
+            </p>
+          </div>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Legal pages">
+        <a class="footer-link-btn" href="disclaimer.html">Disclaimer</a>
+        <a class="footer-link-btn" href="terms.html">Terms &amp; Conditions</a>
+        <a class="footer-link-btn" href="privacy.html">Privacy Policy</a>
+      </nav>
+      <p class="copyright">&copy; <span id="year"></span> <span id="footer-store-name">way2shop</span>. All product names, logos, and brands are property of their respective owners.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
