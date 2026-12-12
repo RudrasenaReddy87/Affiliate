@@ -185,7 +185,7 @@ function renderProducts() {
       const href = linkValid ? escapeHtml(item.affiliateLink) : "#";
 
       return `
-        <article class="card">
+        <article class="card ${linkValid ? "card--clickable" : ""}" ${linkValid ? `data-affiliate-url="${href}"` : ""}>
           <div class="card-media">
             <img
               src="${escapeHtml(imageSrc)}"
@@ -325,20 +325,31 @@ els.productGrid.addEventListener(
 
 els.productGrid.addEventListener("click", async (event) => {
   const copyBtn = event.target.closest("button[data-copy-link]");
-  if (!copyBtn) return;
-  const url = copyBtn.dataset.copyLink;
-  if (!url) return;
+  if (copyBtn) {
+    const url = copyBtn.dataset.copyLink;
+    if (!url) return;
 
-  try {
-    await navigator.clipboard.writeText(url);
-    copyBtn.textContent = "Copied!";
-    copyBtn.classList.add("copied");
-    setTimeout(() => {
-      copyBtn.textContent = "Copy";
-      copyBtn.classList.remove("copied");
-    }, 1500);
-  } catch {
-    window.prompt("Copy this link:", url);
+    try {
+      await navigator.clipboard.writeText(url);
+      copyBtn.textContent = "Copied!";
+      copyBtn.classList.add("copied");
+      setTimeout(() => {
+        copyBtn.textContent = "Copy";
+        copyBtn.classList.remove("copied");
+      }, 1500);
+    } catch {
+      window.prompt("Copy this link:", url);
+    }
+    return;
+  }
+
+  if (event.target.closest("a.card-cta")) return;
+
+  const card = event.target.closest(".card[data-affiliate-url]");
+  if (!card) return;
+  const targetUrl = card.dataset.affiliateUrl;
+  if (isSafeUrl(targetUrl)) {
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
   }
 });
 

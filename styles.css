@@ -288,6 +288,10 @@ main {
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
+.card--clickable {
+  cursor: pointer;
+}
+
 @media (hover: hover) {
   .card:hover {
     transform: translateY(-4px);
