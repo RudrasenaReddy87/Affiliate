@@ -4,7 +4,7 @@ const state = {
   products: [],
   activeCategory: "All",
   searchQuery: "",
-  sortBy: "featured",
+  sortBy: "latest",
 };
 
 const els = {
