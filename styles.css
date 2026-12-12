@@ -602,6 +602,17 @@ main {
   }
 }
 
+@media (max-width: 640px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .card {
+    max-width: none;
+  }
+}
+
 @media (max-width: 480px) {
   .container {
     width: calc(100% - 1.25rem);
@@ -627,15 +638,6 @@ main {
   .pill {
     flex-shrink: 0;
     min-height: 38px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
-  }
-
-  .card {
-    max-width: none;
   }
 
   .card-body {
@@ -676,9 +678,9 @@ main {
   }
 }
 
-@media (max-width: 340px) {
-  .product-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 380px) {
+  .card-actions {
+    flex-direction: column;
   }
 }
 
