@@ -696,23 +696,6 @@ main {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111210;
-    --surface: #1a1b18;
-    --surface-alt: #232420;
-    --text: #f3f2ed;
-    --muted: #a6a59e;
-    --border: #2e302b;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --badge-bg: #f3f2ed;
-    --badge-text: #111210;
-    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-    --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
