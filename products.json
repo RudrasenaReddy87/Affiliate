@@ -15,7 +15,7 @@
     },
     {
       "title": "Samsung Galaxy S25 Kindsuit Phone Case (Light Blue)",
-      "image": "Product images/image1.png",
+      "image": "Product images/image1.webp",
       "affiliateLink": "https://link.amazon/B06Tn8tXe",
       "category": "Tech & Gadgets",
       "badge": "New",
@@ -23,7 +23,7 @@
     },
     {
       "title": "Dual Lip Extra Large Stainless Steel Chopping Board XXL 83 X 60 CM",
-      "image": "Product images/image2.png",
+      "image": "Product images/image2.webp",
       "affiliateLink": "https://link.amazon/A0d3klWtD",
       "category": "Home & Kitchen",
       "badge": "New",
@@ -31,11 +31,27 @@
     },
     {
       "title": "HomeWiz 360 Rotating Kitchen Organiser (Black)",
-      "image": "Product images/image 3.png",
+      "image": "Product images/image 3.webp",
       "affiliateLink": "https://link.amazon/B0dm8AxI4",
       "category": "Home & Kitchen",
       "badge": "New",
       "description": "Lazy Susan smooth 360-degree turntable organiser for spices, cosmetics, kitchen counters, and dining tables."
+    },
+    {
+      "title": "NETCLICK Women's Cotton Fleece Full-Zip Hooded Sweatshirt",
+      "image": "Product images/image4.webp",
+      "affiliateLink": "https://link.amazon/B00qe1nLN",
+      "category": "Fashion",
+      "badge": "New",
+      "description": "Comfortable women's cotton fleece full-zip hooded sweatshirt for everyday casual wear and layering."
+    },
+    {
+      "title": "Alan Jones Clothing Women's Solid Zipper Hooded Sweatshirt",
+      "image": "Product images/image5.webp",
+      "affiliateLink": "https://link.amazon/B0bWOylYH",
+      "category": "Fashion",
+      "badge": "New",
+      "description": "Solid zipper hooded sweatshirt with front zip, ribbed hem, and lined hood for casual winter wear."
     }
   ]
 }
